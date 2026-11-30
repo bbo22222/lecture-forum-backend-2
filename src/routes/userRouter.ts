@@ -2,12 +2,15 @@
 
 import { Router } from "express";
 import userController from "../controllers/userController.ts";
+import { createUserSchema } from "../schemas/user/createUser.ts";
+import { validate } from "../middlewares/validate.ts";
+import { loginSchema } from "../schemas/user/login.ts";
 
 const router = Router();
 
-router.post("/create", userController.createUser);
+router.post("/create", validate(createUserSchema),userController.createUser);
 router.put("/update", () => {});
 router.delete("/delete", () => {});
-router.post("/login", userController.login);
+router.post("/login", validate(loginSchema),userController.login);
 
 export default router;
